@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 /* ───────────────────── NAV ───────────────────── */
 function Nav() {
   return (
@@ -39,7 +41,7 @@ function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center text-center text-white">
       <Image
-        src="/images/hero-poster.jpg"
+        src={`${BASE}/images/hero-poster.jpg`}
         alt="Sanierung mit ArchiSell"
         fill
         className="object-cover"
@@ -152,7 +154,7 @@ function GebaeudeCheck() {
     <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8 bg-[#1a2e45] text-white">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
         <div className="relative w-full max-w-md mx-auto">
-          <Image src="/images/house-cutaway.png" alt="Gebäude-Querschnitt" width={450} height={500} className="w-full h-auto" />
+          <Image src={`${BASE}/images/house-cutaway.png`} alt="Gebäude-Querschnitt" width={450} height={500} className="w-full h-auto" />
         </div>
         <div>
           <p className="text-xs font-medium tracking-[1.8px] uppercase text-[#e8a838] mb-4">
@@ -307,12 +309,12 @@ function FAQ() {
 /* ───────────────────── 7. ÜBER UNS + TEAM ───────────────────── */
 function About() {
   const team = [
-    { name: "Kevin Sell", role: "Geschäftsführung", img: "/images/team/kevin.png" },
-    { name: "Jan-Malte Gräfendorf", role: "Regionalleiter Nord", img: "/images/team/janmalte.png" },
-    { name: "Marouen Ben Salem", role: "Gebietsleiter Nord", img: "/images/team/marouen.png" },
-    { name: "Philipp Schneider", role: "Bauphysiker", img: "/images/team/philipp.png" },
-    { name: "William Priester", role: "Förderanträge Innendienst", img: "/images/team/william.png" },
-    { name: "Valeria Müller Tofiño", role: "Planung Innendienst", img: "/images/team/valeria.png" },
+    { name: "Kevin Sell", role: "Geschäftsführung", img: `${BASE}/images/team/kevin.png` },
+    { name: "Jan-Malte Gräfendorf", role: "Regionalleiter Nord", img: `${BASE}/images/team/janmalte.png` },
+    { name: "Marouen Ben Salem", role: "Gebietsleiter Nord", img: `${BASE}/images/team/marouen.png` },
+    { name: "Philipp Schneider", role: "Bauphysiker", img: `${BASE}/images/team/philipp.png` },
+    { name: "William Priester", role: "Förderanträge Innendienst", img: `${BASE}/images/team/william.png` },
+    { name: "Valeria Müller Tofiño", role: "Planung Innendienst", img: `${BASE}/images/team/valeria.png` },
   ];
 
   return (
@@ -320,7 +322,7 @@ function About() {
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
           <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
-            <Image src="/images/kevin-baustelle.jpg" alt="Kevin Sell auf der Baustelle" fill className="object-cover" />
+            <Image src={`${BASE}/images/kevin-baustelle.jpg`} alt="Kevin Sell auf der Baustelle" fill className="object-cover" />
           </div>
           <div>
             <p className="text-xs font-medium tracking-[1.8px] uppercase text-[#e8a838] mb-4">Über uns</p>
@@ -348,8 +350,8 @@ function About() {
         </div>
         <div className="grid sm:grid-cols-2 gap-6">
           {[
-            { src: "/images/standorte/preetz.png", label: "Standort Preetz" },
-            { src: "/images/standorte/pforzheim.png", label: "Standort Pforzheim" },
+            { src: `${BASE}/images/standorte/preetz.png`, label: "Standort Preetz" },
+            { src: `${BASE}/images/standorte/pforzheim.png`, label: "Standort Pforzheim" },
           ].map((o) => (
             <div key={o.label}>
               <div className="relative aspect-[16/9] rounded-xl overflow-hidden">
